@@ -1,4 +1,3 @@
-
 import { Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
@@ -34,17 +33,16 @@ export default function App() {
             <Route path="/centres" element={<Centres />} />
             <Route path="/register" element={<Register />} />
             <Route path="/login" element={<Login />} />
-            <Route
-  path="/manager-dashboard"
-  element={<ManagerDashboard />}
-/>
 
-            {/* Staff pages */}
+            {/* Manager/admin pages */}
+            <Route path="/manager-dashboard" element={<ManagerDashboard />} />
+            <Route path="/admin" element={<ManagerDashboard />} />
+            <Route path="/admin-dashboard" element={<ManagerDashboard />} />
+
+            {/* Staff and shared admin login */}
             <Route path="/staff-login" element={<StaffLogin />} />
-            <Route
-              path="/staff-dashboard"
-              element={<StaffDashboard />}
-            />
+            <Route path="/admin-login" element={<StaffLogin />} />
+            <Route path="/staff-dashboard" element={<StaffDashboard />} />
           </Routes>
         </main>
 
