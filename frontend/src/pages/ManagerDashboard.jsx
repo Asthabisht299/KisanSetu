@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./ManagerDashboard.css";
 import { useLanguage } from "../context/LanguageContext";
+import ManagerTools from "./ManagerTools";
 
 const API = "http://localhost:5000/api";
 
@@ -632,6 +633,8 @@ const completedBookings = bookings.filter(
           </div>
         )}
       </section>
+
+      <ManagerTools />
     </div>
   );
 }
