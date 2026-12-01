@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
 
@@ -22,6 +22,18 @@ export default function Navbar() {
   const isManager = hasStaffSession && staff?.role === "manager";
   const isStaff = hasStaffSession && !isManager;
   const isFarmer = Boolean(localStorage.getItem("kisansetuToken"));
+
+  useEffect(() => {
+    if (!location.hash) return;
+    const targetId = decodeURIComponent(location.hash.slice(1));
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(targetId)?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [location.pathname, location.hash]);
 
   function logout() {
     localStorage.removeItem("kisansetuToken");
