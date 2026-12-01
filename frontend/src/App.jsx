@@ -10,6 +10,8 @@ import Register from "./pages/Register";
 import Login from "./pages/Login";
 import MyBookings from "./pages/MyBookings";
 import FarmerProfile from "./pages/FarmerProfile";
+import Notifications from "./pages/Notifications";
+import PaymentHistory from "./pages/PaymentHistory";
 
 import StaffLogin from "./StaffLogin";
 import StaffDashboard from "./StaffDashboard";
@@ -32,6 +34,8 @@ export default function App() {
             <Route path="/booking" element={<Booking />} />
             <Route path="/my-bookings" element={<MyBookings />} />
             <Route path="/profile" element={<FarmerProfile />} />
+            <Route path="/notifications" element={<Notifications />} />
+            <Route path="/payments" element={<PaymentHistory />} />
             <Route path="/centres" element={<Centres />} />
             <Route path="/register" element={<Register />} />
             <Route path="/login" element={<Login />} />
