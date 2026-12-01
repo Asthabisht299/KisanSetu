@@ -1452,24 +1452,23 @@ app.delete("/api/manager/slots/:id", authenticateStaffToken, async (req, res) =>
 app.get("/api/manager/reports", authenticateStaffToken, async (req, res) => {
   if (req.staffRole !== "manager") return res.status(403).json({ success: false, message: "Manager access required." });
   try {
-    const [summary] = await db.execute(
-      `SELECT COUNT(DISTINCT ps.id) AS total_slots,
-       COALESCE(SUM(ps.capacity_quintals), 0) AS total_capacity,
-       COALESCE(SUM(ps.booked_quintals), 0) AS booked_quantity,
-       COUNT(DISTINCT b.id) AS total_bookings,
-       SUM(CASE WHEN b.status = 'completed' THEN 1 ELSE 0 END) AS completed_bookings
-       FROM procurement_slots ps LEFT JOIN bookings b ON b.slot_id = ps.id
-       WHERE ps.centre_id = ?`,
-      [req.centreId]
+    const [summaryRows] = await db.execute(
+      `SELECT
+        (SELECT COUNT(*) FROM procurement_slots WHERE centre_id = ?) AS total_slots,
+        (SELECT COALESCE(SUM(capacity_quintals), 0) FROM procurement_slots WHERE centre_id = ?) AS total_capacity,
+        (SELECT COALESCE(SUM(booked_quintals), 0) FROM procurement_slots WHERE centre_id = ?) AS booked_quantity,
+        (SELECT COUNT(*) FROM bookings b JOIN procurement_slots ps ON ps.id = b.slot_id WHERE ps.centre_id = ?) AS total_bookings,
+        (SELECT COUNT(*) FROM bookings b JOIN procurement_slots ps ON ps.id = b.slot_id WHERE ps.centre_id = ? AND b.status = 'completed') AS completed_bookings`,
+      [req.centreId, req.centreId, req.centreId, req.centreId, req.centreId]
     );
     const [byCrop] = await db.execute(
       `SELECT ps.crop_type, COUNT(DISTINCT ps.id) AS slots,
-       COUNT(b.id) AS bookings, COALESCE(SUM(b.quantity_quintals), 0) AS quantity
+        COUNT(b.id) AS bookings, COALESCE(SUM(b.quantity_quintals), 0) AS quantity
        FROM procurement_slots ps LEFT JOIN bookings b ON b.slot_id = ps.id
        WHERE ps.centre_id = ? GROUP BY ps.crop_type ORDER BY ps.crop_type`,
       [req.centreId]
     );
-    return res.json({ success: true, summary: summary[0], byCrop });
+    return res.json({ success: true, summary: summaryRows[0], byCrop });
   } catch (error) {
     console.error("Manager reports error:", error.message);
     return res.status(500).json({ success: false, message: "Unable to load manager reports." });
