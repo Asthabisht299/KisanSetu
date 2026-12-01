@@ -662,11 +662,21 @@ app.patch(
       }
 
       await connection.execute(
-        `UPDATE bookings
-         SET status = ?
-         WHERE id = ?`,
+        `UPDATE bookings SET status = ? WHERE id = ?`,
         [newStatus, bookingId]
       );
+
+      const [farmerRows] = await connection.execute(
+        "SELECT farmer_id, booking_reference FROM bookings WHERE id = ?",
+        [bookingId]
+      );
+      if (farmerRows.length) {
+        const statusLabel = newStatus.replaceAll("_", " ");
+        await connection.execute(
+          "INSERT INTO farmer_notifications (farmer_id, booking_id, notification_type, title, message) VALUES (?, ?, 'booking_status', 'Booking status updated', ?)",
+          [farmerRows[0].farmer_id, bookingId, `Your booking ${farmerRows[0].booking_reference || "#" + bookingId} is now ${statusLabel}.`]
+        );
+      }
 
       await connection.commit();
       transactionStarted = false;
@@ -785,6 +795,11 @@ app.post("/api/bookings", authenticateToken, async (req, res) => {
        SET booked_quintals = booked_quintals + ?
        WHERE id = ?`,
       [quantity, slotId]
+    );
+
+    await connection.execute(
+      "INSERT INTO farmer_notifications (farmer_id, booking_id, notification_type, title, message) VALUES (?, ?, 'booking_created', 'Booking received', ?)",
+      [req.farmerId, result.insertId, `Your booking ${bookingReference} has been received and is awaiting confirmation.`]
     );
 
     await connection.commit();
@@ -1530,6 +1545,56 @@ app.patch("/api/manager/staff/:id/status", authenticateStaffToken, async (req, r
 });
 
 // -------------------- FARMER PAYMENT HISTORY --------------------
+
+
+
+// -------------------- FARMER NOTIFICATIONS --------------------
+
+app.get("/api/notifications/my", authenticateToken, async (req, res) => {
+  try {
+    const [notifications] = await db.execute(
+      "SELECT id, booking_id, notification_type, title, message, is_read, created_at, read_at FROM farmer_notifications WHERE farmer_id = ? ORDER BY created_at DESC LIMIT 100",
+      [req.farmerId]
+    );
+    const [counts] = await db.execute(
+      "SELECT COUNT(*) AS unread_count FROM farmer_notifications WHERE farmer_id = ? AND is_read = FALSE",
+      [req.farmerId]
+    );
+    return res.json({ success: true, notifications, unread_count: counts[0].unread_count });
+  } catch (error) {
+    console.error("Farmer notifications error:", error.message);
+    return res.status(500).json({ success: false, message: "Unable to load notifications." });
+  }
+});
+
+app.patch("/api/notifications/:id/read", authenticateToken, async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id <= 0) return res.status(400).json({ success: false, message: "Invalid notification ID." });
+  try {
+    const [result] = await db.execute(
+      "UPDATE farmer_notifications SET is_read = TRUE, read_at = CURRENT_TIMESTAMP WHERE id = ? AND farmer_id = ?",
+      [id, req.farmerId]
+    );
+    if (!result.affectedRows) return res.status(404).json({ success: false, message: "Notification not found." });
+    return res.json({ success: true, message: "Notification marked as read." });
+  } catch (error) {
+    console.error("Mark notification read error:", error.message);
+    return res.status(500).json({ success: false, message: "Unable to update notification." });
+  }
+});
+
+app.patch("/api/notifications/read-all", authenticateToken, async (req, res) => {
+  try {
+    await db.execute(
+      "UPDATE farmer_notifications SET is_read = TRUE, read_at = CURRENT_TIMESTAMP WHERE farmer_id = ? AND is_read = FALSE",
+      [req.farmerId]
+    );
+    return res.json({ success: true, message: "All notifications marked as read." });
+  } catch (error) {
+    console.error("Mark all notifications read error:", error.message);
+    return res.status(500).json({ success: false, message: "Unable to update notifications." });
+  }
+});
 
 app.get("/api/payments/my", authenticateToken, async (req, res) => {
   try {
