@@ -9,6 +9,7 @@ import Centres from "./pages/Centres";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
 import MyBookings from "./pages/MyBookings";
+import FarmerProfile from "./pages/FarmerProfile";
 
 import StaffLogin from "./StaffLogin";
 import StaffDashboard from "./StaffDashboard";
@@ -30,6 +31,7 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/booking" element={<Booking />} />
             <Route path="/my-bookings" element={<MyBookings />} />
+            <Route path="/profile" element={<FarmerProfile />} />
             <Route path="/centres" element={<Centres />} />
             <Route path="/register" element={<Register />} />
             <Route path="/login" element={<Login />} />
