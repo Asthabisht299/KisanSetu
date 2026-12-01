@@ -953,7 +953,7 @@ app.patch(
 app.get("/api/farmers/me", authenticateToken, async (req, res) => {
   try {
     const [farmers] = await db.execute(
-      `SELECT id, full_name, phone, preferred_language, created_at
+      `SELECT id, full_name, phone, preferred_language, village, district, state, pincode, address, created_at
        FROM farmers
        WHERE id = ?`,
       [req.farmerId]
