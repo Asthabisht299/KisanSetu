@@ -1369,3 +1369,9 @@ app.get("/api/payments/my", authenticateToken, async (req, res) => {
     });
   }
 });
+
+// -------------------- START SERVER --------------------
+
+app.listen(PORT, () => {
+  console.log(`KisanSetu API listening at http://localhost:${PORT}`);
+});
