@@ -38,6 +38,7 @@ export default function Navbar() {
         <NavLink className={linkClass} to="/" onClick={closeMenu}>{isHindi ? "होम" : "Home"}</NavLink>
         <NavLink className={linkClass} to="/booking" onClick={closeMenu}>{isHindi ? "स्लॉट बुक करें" : "Book a Slot"}</NavLink>
         <NavLink className={linkClass} to="/my-bookings" onClick={closeMenu}>{isHindi ? "मेरी बुकिंग" : "My Bookings"}</NavLink>
+        <NavLink className={linkClass} to="/profile" onClick={closeMenu}>{isHindi ? "मेरी प्रोफ़ाइल" : "Farmer Profile"}</NavLink>
         <NavLink className={linkClass} to="/centres" onClick={closeMenu}>{isHindi ? "खरीद केंद्र" : "Procurement Centres"}</NavLink>
         <NavLink className={linkClass} to="/login" onClick={closeMenu}>{isHindi ? "किसान लॉगिन" : "Farmer Login"}</NavLink>
         <NavLink className={linkClass} to="/register" onClick={closeMenu}>{isHindi ? "रजिस्टर करें" : "Register"}</NavLink>
