@@ -1,25 +1,51 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
 
 export default function Navbar() {
   const { language, changeLanguage } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
   const isHindi = language === "hi";
 
   const closeMenu = () => setMenuOpen(false);
   const linkClass = ({ isActive }) => isActive ? "active" : "";
 
+  let staff = null;
+  try {
+    staff = JSON.parse(localStorage.getItem("kisansetuStaff") || "null");
+  } catch {
+    staff = null;
+  }
+  const hasStaffSession = Boolean(localStorage.getItem("kisansetuStaffToken") && staff);
+  const isManager = hasStaffSession && staff?.role === "manager";
+  const isStaff = hasStaffSession && !isManager;
+  const isFarmer = Boolean(localStorage.getItem("kisansetuToken"));
+
+  function logout() {
+    localStorage.removeItem("kisansetuToken");
+    localStorage.removeItem("kisansetuFarmer");
+    localStorage.removeItem("kisansetuStaffToken");
+    localStorage.removeItem("kisansetuStaff");
+    closeMenu();
+    navigate("/");
+  }
+
+  const navLink = (to, english, hindi, key = to) => (
+    <NavLink key={key} className={linkClass} to={to} onClick={closeMenu}>
+      {isHindi ? hindi : english}
+    </NavLink>
+  );
+
   return (
     <header className="navbar">
-      <Link className="brand" to="/" onClick={closeMenu} aria-label="KisanSetu home">
+      <Link className="brand" to={isManager ? "/manager-dashboard" : isStaff ? "/staff-dashboard" : "/"} onClick={closeMenu} aria-label="KisanSetu home">
         <span className="brand-icon" aria-hidden="true">🌾</span>
         <span>
           KisanSetu
           <small>
-            {isHindi
-              ? "किसानों को खरीद केंद्रों से जोड़ना"
-              : "Connecting Farmers to Procurement"}
+            {isHindi ? "किसानों को खरीद केंद्रों से जोड़ना" : "Connecting Farmers to Procurement"}
           </small>
         </span>
       </Link>
@@ -35,16 +61,41 @@ export default function Navbar() {
       </button>
 
       <nav id="primary-navigation" className={`nav-links ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation">
-        <NavLink className={linkClass} to="/" onClick={closeMenu}>{isHindi ? "होम" : "Home"}</NavLink>
-        <NavLink className={linkClass} to="/booking" onClick={closeMenu}>{isHindi ? "स्लॉट बुक करें" : "Book a Slot"}</NavLink>
-        <NavLink className={linkClass} to="/my-bookings" onClick={closeMenu}>{isHindi ? "मेरी बुकिंग" : "My Bookings"}</NavLink>
-        <NavLink className={linkClass} to="/profile" onClick={closeMenu}>{isHindi ? "मेरी प्रोफ़ाइल" : "Farmer Profile"}</NavLink>
-        <NavLink className={linkClass} to="/notifications" onClick={closeMenu}>{isHindi ? "सूचनाएँ" : "Notifications"}</NavLink>
-        <NavLink className={linkClass} to="/payments" onClick={closeMenu}>{isHindi ? "भुगतान इतिहास" : "Payment History"}</NavLink>
-        <NavLink className={linkClass} to="/centres" onClick={closeMenu}>{isHindi ? "खरीद केंद्र" : "Procurement Centres"}</NavLink>
-        <NavLink className={linkClass} to="/login" onClick={closeMenu}>{isHindi ? "किसान लॉगिन" : "Farmer Login"}</NavLink>
-        <NavLink className={linkClass} to="/register" onClick={closeMenu}>{isHindi ? "रजिस्टर करें" : "Register"}</NavLink>
-        <NavLink className={linkClass} to="/admin-login" onClick={closeMenu}>{isHindi ? "एडमिन लॉगिन" : "Admin Login"}</NavLink>
+        {isManager ? (
+          <>
+            {navLink("/manager-dashboard", "Dashboard", "डैशबोर्ड")}
+            {navLink("/manager-dashboard#manager-overview", "Overview", "अवलोकन")}
+            {navLink("/manager-dashboard#manager-create-slot", "Create Slot", "समय जोड़ें")}
+            {navLink("/manager-dashboard#manager-slots", "Procurement Slots", "खरीद स्लॉट")}
+            {navLink("/manager-dashboard#manager-bookings", "Farmer Bookings", "किसान बुकिंग")}
+            {navLink("/manager-dashboard#manager-tools", "Reports & Staff", "रिपोर्ट और कर्मचारी")}
+            <button className="nav-logout" type="button" onClick={logout}>{isHindi ? "लॉगआउट" : "Logout"}</button>
+          </>
+        ) : isStaff ? (
+          <>
+            {navLink("/staff-dashboard", "Booking Desk", "बुकिंग डेस्क")}
+            <button className="nav-logout" type="button" onClick={logout}>{isHindi ? "लॉगआउट" : "Logout"}</button>
+          </>
+        ) : isFarmer ? (
+          <>
+            {navLink("/", "Home", "होम")}
+            {navLink("/booking", "Book a Slot", "स्लॉट बुक करें")}
+            {navLink("/my-bookings", "My Bookings", "मेरी बुकिंग")}
+            {navLink("/centres", "Procurement Centres", "खरीद केंद्र")}
+            {navLink("/profile", "My Profile", "मेरी प्रोफ़ाइल")}
+            {navLink("/notifications", "Notifications", "सूचनाएँ")}
+            {navLink("/payments", "Payment History", "भुगतान इतिहास")}
+            <button className="nav-logout" type="button" onClick={logout}>{isHindi ? "लॉगआउट" : "Logout"}</button>
+          </>
+        ) : (
+          <>
+            {navLink("/", "Home", "होम")}
+            {navLink("/centres", "Procurement Centres", "खरीद केंद्र")}
+            {navLink("/login", "Farmer Login", "किसान लॉगिन")}
+            {navLink("/register", "Register", "रजिस्टर करें")}
+            {navLink("/staff-login", "Staff / Admin Login", "कर्मचारी / एडमिन लॉगिन")}
+          </>
+        )}
         <label className="sr-only" htmlFor="language-select">Choose language</label>
         <select
           id="language-select"
