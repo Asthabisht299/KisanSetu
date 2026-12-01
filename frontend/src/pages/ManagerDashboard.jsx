@@ -3,8 +3,9 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./ManagerDashboard.css";
 import { useLanguage } from "../context/LanguageContext";
+import ManagerTools from "./ManagerTools";
 
-const API = "http://localhost:5000/api";
+const API = "https://kisansetu-0gfp.onrender.com/api";
 
 const initialForm = {
   crop_type: "Wheat",
@@ -270,7 +271,7 @@ const completedBookings = bookings.filter(
       {message && <div className="manager-message">{message}</div>}
       {error && <div className="manager-error">{error}</div>}
 {/* MANAGER OVERVIEW */}
-<section className="manager-overview">
+<section id="manager-overview" className="manager-overview">
   <div className="manager-overview-heading">
     <h2>{hi ? "केंद्र का हाल" : "Procurement Overview"}</h2>
     <p>A quick summary of your centre's activity.</p>
@@ -317,7 +318,7 @@ const completedBookings = bookings.filter(
 
 
       {/* CREATE SLOT */}
-      <section className="manager-panel">
+      <section id="manager-create-slot" className="manager-panel">
         <h2>{hi ? "फसल लाने का समय जोड़ें" : "Create a procurement slot"}</h2>
         <p>{hi ? "तारीख और समय चुनें, ताकि किसान उस समय फसल ला सकें।" : "Add a date and time for farmers to bring their crops."}</p>
 
@@ -393,7 +394,7 @@ const completedBookings = bookings.filter(
       </section>
 
       {/* PROCUREMENT SLOTS */}
-      <section className="manager-panel">
+      <section id="manager-slots" className="manager-panel">
         <div className="manager-slots-heading">
           <div>
             <h2>{hi ? "फसल लाने के समय" : "Procurement slots"}</h2>
@@ -465,7 +466,7 @@ const completedBookings = bookings.filter(
       </section>
 
       {/* MANAGER BOOKINGS */}
-      <section className="manager-panel manager-bookings-panel">
+      <section id="manager-bookings" className="manager-panel manager-bookings-panel">
         <div className="manager-slots-heading">
           <div>
             <h2>{hi ? "किसानों की बुकिंग" : "Farmer bookings"}</h2>
@@ -632,6 +633,8 @@ const completedBookings = bookings.filter(
           </div>
         )}
       </section>
+
+      <div id="manager-tools"><ManagerTools /></div>
     </div>
   );
 }

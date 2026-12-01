@@ -455,3 +455,33 @@ button, .primary-button, .booking-button, .login-button,
     font-size: 21px;
   }
 }
+
+
+/* Role-based navigation and manager section anchors */
+.nav-links .nav-logout {
+  padding: 10px 12px;
+  border: 1px solid #dce8da;
+  border-radius: 9px;
+  background: #f3f8f1;
+  color: var(--green-800);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+.nav-links .nav-logout:hover {
+  background: #e8f2e5;
+  color: var(--green-950);
+}
+#manager-overview,
+#manager-create-slot,
+#manager-slots,
+#manager-bookings,
+#manager-tools {
+  scroll-margin-top: 100px;
+}
+@media (max-width: 900px) {
+  .nav-links .nav-logout {
+    text-align: left;
+    margin-top: 4px;
+  }
+}

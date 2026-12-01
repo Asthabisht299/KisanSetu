@@ -10,7 +10,7 @@ export default function Centres() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/centres")
+    fetch("https://kisansetu-0gfp.onrender.com/api/centres")
       .then((response) => {
         if (!response.ok) throw new Error("Failed to fetch centres");
         return response.json();
