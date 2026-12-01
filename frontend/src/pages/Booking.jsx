@@ -17,7 +17,7 @@ export default function Booking() {
 
   async function fetchSlots() {
     try {
-      const response = await fetch("http://localhost:5000/api/slots");
+      const response = await fetch("https://kisansetu-0gfp.onrender.com/api/slots");
       const data = await response.json();
 
       if (!response.ok || !data.success) {
@@ -101,7 +101,7 @@ export default function Booking() {
     setBookingSlot(slot.id);
 
     try {
-      const response = await fetch("http://localhost:5000/api/bookings", {
+      const response = await fetch("https://kisansetu-0gfp.onrender.com/api/bookings", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

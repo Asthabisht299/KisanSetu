@@ -24,7 +24,7 @@ export default function StaffDashboard() {
         }
 
         const response = await fetch(
-          "http://localhost:5000/api/bookings",
+          "https://kisansetu-0gfp.onrender.com/api/bookings",
           {
             headers: {
               Authorization: `Bearer ${token}`,

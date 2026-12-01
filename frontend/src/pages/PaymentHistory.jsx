@@ -2,7 +2,7 @@ import { useEffect,useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
 import "./FarmerActivity.css";
-const API="http://localhost:5000/api";
+const API="https://kisansetu-0gfp.onrender.com/api";
 export default function PaymentHistory(){
  const {language}=useLanguage(),hi=language==="hi",navigate=useNavigate();
  const [items,setItems]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState("");

@@ -5,7 +5,7 @@ import "./ManagerDashboard.css";
 import { useLanguage } from "../context/LanguageContext";
 import ManagerTools from "./ManagerTools";
 
-const API = "http://localhost:5000/api";
+const API = "https://kisansetu-0gfp.onrender.com/api";
 
 const initialForm = {
   crop_type: "Wheat",

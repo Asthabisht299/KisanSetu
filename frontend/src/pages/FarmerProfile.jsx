@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
 import "./FarmerProfile.css";
 
-const API = "http://localhost:5000/api";
+const API = "https://kisansetu-0gfp.onrender.com/api";
 const emptyProfile = { full_name: "", phone: "", preferred_language: "en", village: "", district: "", state: "", pincode: "", address: "" };
 const labels = {
   en: { title: "Farmer Profile", subtitle: "Keep your contact and location details up to date.", name: "Full name", phone: "Registered phone", village: "Village", district: "District", state: "State", pincode: "PIN code", address: "Address", save: "Save profile", documents: "Document register", docInfo: "Add a record of documents shared for verification. This prototype stores document details only, not files or Aadhaar numbers.", type: "Document type", docName: "Document display name", consent: "I consent to storing this document record for verification.", add: "Add document record", land: "Land record", bank: "Bank proof", offline: "Identity checked offline", other: "Other", submitted: "Submitted", verified: "Verified", rejected: "Rejected", noDocs: "No document records yet.", success: "Profile updated.", docSuccess: "Document record added.", loading: "Loading…" },

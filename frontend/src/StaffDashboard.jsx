@@ -52,7 +52,7 @@ export default function StaffDashboard() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/staff/bookings",
+        "https://kisansetu-0gfp.onrender.com/api/staff/bookings",
         {
           headers: {
             Authorization: `Bearer ${staffToken}`,
@@ -148,7 +148,7 @@ export default function StaffDashboard() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/staff/bookings/${booking.id}/status`,
+        `https://kisansetu-0gfp.onrender.com/api/staff/bookings/${booking.id}/status`,
         {
           method: "PATCH",
           headers: {

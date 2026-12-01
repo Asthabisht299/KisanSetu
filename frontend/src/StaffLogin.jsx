@@ -18,7 +18,7 @@ function StaffLogin() {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:5000/api/staff/auth/login", {
+      const response = await fetch("https://kisansetu-0gfp.onrender.com/api/staff/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ phone, password }),

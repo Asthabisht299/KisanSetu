@@ -29,7 +29,7 @@ export default function MyBookings() {
     try {
       setError("");
 
-      const response = await fetch("http://localhost:5000/api/bookings", {
+      const response = await fetch("https://kisansetu-0gfp.onrender.com/api/bookings", {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -89,7 +89,7 @@ export default function MyBookings() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/bookings/${booking.id}/cancel`,
+        `https://kisansetu-0gfp.onrender.com/api/bookings/${booking.id}/cancel`,
         {
           method: "PATCH",
           headers: {

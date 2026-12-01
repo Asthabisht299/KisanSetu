@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "./ManagerTools.css";
-const API = "http://localhost:5000/api";
+const API = "https://kisansetu-0gfp.onrender.com/api";
 export default function ManagerTools() {
   const token=localStorage.getItem("kisansetuStaffToken");
   const [slots,setSlots]=useState([]),[reports,setReports]=useState(null),[staff,setStaff]=useState([]);
