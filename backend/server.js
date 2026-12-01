@@ -11,14 +11,15 @@ const PORT = process.env.PORT || 5000;
 
 // -------------------- MIDDLEWARE --------------------
 
-app.use(cors({ origin: "htapp.use(
+app.use(
   cors({
     origin: [
       "http://localhost:5173",
       "https://kisan-setu-blush.vercel.app",
     ],
   })
-);tp://localhost:5173" }));
+);
+
 app.use(express.json());
 
 // -------------------- DATABASE CONNECTION --------------------
