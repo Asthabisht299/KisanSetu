@@ -2,87 +2,92 @@
 
 <div align="center">
 
-  <img src="https://img.shields.io/badge/Smart_Agriculture-Farmer_Empowerment-B19CD9?style=for-the-badge&logo=leaflet&logoColor=white"/>
-  <img src="https://img.shields.io/badge/React-Frontend-E8A0BF?style=for-the-badge&logo=react&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Node.js-Backend-C8B6E2?style=for-the-badge&logo=nodedotjs&logoColor=white"/>
-  <img src="https://img.shields.io/badge/MySQL-Database-B19CD9?style=for-the-badge&logo=mysql&logoColor=white"/>
+  <img src="https://img.shields.io/badge/🌱_Smart_Agriculture-Farmer_Empowerment-315C3B?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/React-Frontend-6F9564?style=for-the-badge&logo=react&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Node.js-Backend-315C3B?style=for-the-badge&logo=nodedotjs&logoColor=white"/>
+  <img src="https://img.shields.io/badge/MySQL-Database-C99A55?style=for-the-badge&logo=mysql&logoColor=white"/>
 
-  <p><i>୨୧ Connecting farmers with smarter agricultural services, simpler procurement, and a better digital future. ♡</i></p>
+  <p><b>Empowering Farmers Through Technology 🌱</b></p>
+
+  <p><i>Connecting farmers with smarter procurement services and building a more accessible agricultural ecosystem.</i></p>
 
   <a href="https://kisan-setu-blush.vercel.app/">
-    <img src="https://img.shields.io/badge/♡_LIVE_DEMO-Explore_KisanSetu-B19CD9?style=for-the-badge&logo=vercel&logoColor=white" alt="Live KisanSetu Demo"/>
+    <img src="https://img.shields.io/badge/🌾_LIVE_DEMO-Explore_KisanSetu-315C3B?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo"/>
   </a>
 
   <br/><br/>
 
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:C8B6E2,50:E8A0BF,100:B19CD9&height=3" width="85%"/>
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:315C3B,50:6F9564,100:B8CC9B&height=4" width="90%"/>
 
 </div>
 
-## 🌸 About the Project
+## 🌱 About KisanSetu
 
-**KisanSetu — Smart Farmer Platform** is a web-based agricultural management platform designed to simplify the interaction between farmers and agricultural procurement services.
+**KisanSetu** is a full-stack web-based agricultural platform designed to simplify access to procurement services and improve the digital experience for farmers.
 
-Farmers often face difficulties accessing organised procurement information, finding nearby procurement centres, managing booking schedules, and keeping track of their agricultural service activities. KisanSetu aims to bring these essential services together through a simple and accessible digital platform.
+In traditional agricultural systems, farmers may face challenges in finding procurement centres, understanding available procurement schedules, managing bookings, and accessing organised agricultural services.
 
-Built using React, Node.js, Express.js, and MySQL, the application provides a farmer-oriented interface with authentication, profile management, procurement centre information, slot management, and booking functionality.
+KisanSetu aims to address these challenges by providing a centralised digital platform where farmers can register, authenticate themselves, explore procurement centres, view available slots, and manage their bookings.
 
-The project follows a full-stack architecture, connecting a responsive frontend with backend APIs and a relational database to manage farmer information and procurement activities.
+Developed using **React.js, Node.js, Express.js, and MySQL**, the platform follows a full-stack architecture that connects an interactive frontend with backend REST APIs and a relational database.
 
-**Project Tagline:** Your Digital Bridge to Smarter Farming. 🌱
+The project focuses on making agricultural services more organised, accessible, and convenient through technology.
 
-## ✨ Key Features
+> 🌾 **Our Vision:** Bridging the gap between farmers and technology through a smarter, more connected agricultural ecosystem.
+
+## 🚜 Key Features
 
 | Feature | Description |
 |---|---|
-| 🌾 Farmer Registration | Allows farmers to create an account on the platform |
-| 🔐 Secure Login | Authentication using JWT and password hashing |
-| 👤 Farmer Profile | Access authenticated farmer profile information |
-| 🏢 Procurement Centres | View available agricultural procurement centres |
-| 📅 Procurement Slots | Retrieve available procurement slots |
-| 📝 Slot Booking | Book available procurement slots |
-| ❌ Booking Cancellation | Manage and cancel existing bookings |
-| 🗄️ Database Management | Store farmer, centre, booking, and slot information |
-| 📱 User-Friendly Interface | Simple interface designed around farmer requirements |
+| 🌱 Farmer Registration | Allows farmers to create an account on the platform |
+| 🔐 Secure Authentication | Login functionality with JWT-based authentication |
+| 👨‍🌾 Farmer Profile | Retrieves authenticated farmer information |
+| 🏢 Procurement Centres | Displays available procurement centre information |
+| 📅 Slot Management | Retrieves available procurement slots |
+| 📝 Slot Booking | Allows farmers to book procurement slots |
+| ❌ Booking Cancellation | Supports cancellation of existing bookings |
+| 🗄️ Database Integration | Stores and manages application information using MySQL |
+| 📱 User-Friendly Interface | Simple and accessible farmer-oriented interface |
 
 ## 🛠️ Technology Stack
 
 <div align="center">
 
-  <img src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white"/>
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white"/>
+  <img src="https://img.shields.io/badge/React-6F9564?style=for-the-badge&logo=react&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Vite-B8CC9B?style=for-the-badge&logo=vite&logoColor=315C3B"/>
+  <img src="https://img.shields.io/badge/JavaScript-C99A55?style=for-the-badge&logo=javascript&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Node.js-315C3B?style=for-the-badge&logo=nodedotjs&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Express.js-6F9564?style=for-the-badge&logo=express&logoColor=white"/>
   <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white"/>
-  <img src="https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white"/>
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white"/>
+  <img src="https://img.shields.io/badge/JWT-C99A55?style=for-the-badge&logo=jsonwebtokens&logoColor=white"/>
+  <img src="https://img.shields.io/badge/GitHub-315C3B?style=for-the-badge&logo=github&logoColor=white"/>
 
 </div>
 
 ### Frontend
-- React.js – Component-based user interface.
-- Vite – Development environment and build tool.
-- JavaScript – Application logic.
-- CSS – Styling and responsive layouts.
+- **React.js:** Component-based user interface development.
+- **Vite:** Fast development environment and build tool.
+- **JavaScript:** Frontend application logic.
+- **CSS:** Styling and responsive layouts.
 
 ### Backend
-- Node.js – Server-side JavaScript runtime.
-- Express.js – REST API development.
-- JWT – Authentication and authorization.
-- bcrypt – Password hashing.
-- CORS – Cross-origin resource sharing.
-- dotenv – Environment variable management.
+- **Node.js:** Server-side JavaScript runtime.
+- **Express.js:** REST API development and request handling.
+- **JWT:** Token-based authentication.
+- **bcrypt:** Secure password hashing.
+- **CORS:** Cross-origin resource sharing.
+- **dotenv:** Environment variable management.
 
 ### Database
-- MySQL – Relational database management.
-- Database connection pooling for handling queries.
-- Structured tables for farmers, staff, procurement centres, procurement slots, bookings, and payment records.
+- **MySQL:** Relational database management.
+- Database connection pooling.
+- Structured storage for farmers, procurement centres, slots, bookings, and related records.
 
 ### Development & Deployment
-- Git and GitHub – Version control.
-- Vercel – Frontend hosting.
-- Railway – MySQL database hosting and infrastructure setup.
+- **Git & GitHub:** Version control and source code management.
+- **VS Code:** Development environment.
+- **Vercel:** Frontend hosting.
+- **Railway:** Backend and database infrastructure setup.
 
 ## 🏗️ System Architecture
 
@@ -90,149 +95,144 @@ KisanSetu follows a three-layer full-stack architecture.
 
 <div align="center">
 
-  <img src="https://img.shields.io/badge/01-Presentation_Layer-C8B6E2?style=for-the-badge"/>
-  <br/>
-  **React.js + Vite**
-  <br/>
-  <i>Farmer Interface · Login · Registration · Dashboard</i>
+  <img src="https://img.shields.io/badge/01-PRESENTATION_LAYER-315C3B?style=for-the-badge"/>
+  
+  <h3>🌿 React.js + Vite</h3>
+  <p>Farmer Interface · Registration · Login · Dashboard</p>
 
-  <br/><br/>
-  ⬇️ API Requests (HTTP/JSON)
-  <br/><br/>
+  <br/>
 
-  <img src="https://img.shields.io/badge/02-Application_Layer-E8A0BF?style=for-the-badge"/>
-  <br/>
-  **Node.js + Express.js**
-  <br/>
-  <i>Authentication · Business Logic · REST APIs</i>
+  ⬇️ HTTP Requests / REST APIs ⬇️
 
-  <br/><br/>
-  ⬇️ Database Queries
-  <br/><br/>
+  <br/>
 
-  <img src="https://img.shields.io/badge/03-Data_Layer-B19CD9?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/02-APPLICATION_LAYER-6F9564?style=for-the-badge"/>
+
+  <h3>⚙️ Node.js + Express.js</h3>
+  <p>Authentication · API Routes · Business Logic</p>
+
   <br/>
-  **MySQL Database**
+
+  ⬇️ Database Queries ⬇️
+
   <br/>
-  <i>Farmers · Centres · Slots · Bookings · Payments</i>
+
+  <img src="https://img.shields.io/badge/03-DATA_LAYER-C99A55?style=for-the-badge"/>
+
+  <h3>🗄️ MySQL Database</h3>
+  <p>Farmers · Centres · Slots · Bookings · Payment Records</p>
 
 </div>
 
-### How the System Works
+### How It Works
 
-1. The farmer interacts with the React frontend.
-2. The frontend sends requests to the Express backend.
-3. The backend validates incoming requests and processes application logic.
-4. JWT authentication protects authorized operations.
-5. The backend communicates with MySQL to retrieve or update information.
-6. The response is returned to the frontend and displayed to the farmer.
+1. Farmers interact with the application through the React frontend.
+2. The frontend communicates with the backend using HTTP requests.
+3. Express.js handles incoming API requests and application logic.
+4. JWT middleware verifies authentication for protected operations.
+5. The backend communicates with MySQL to retrieve or update records.
+6. The backend sends responses to the frontend.
+7. The frontend displays the information to the farmer.
 
 ## ⚙️ Core Modules
 
-### 1. Farmer Authentication Module
+### 1. 👨‍🌾 Farmer Authentication
 
-Provides account registration and login functionality.
+The authentication module manages farmer accounts and secure access.
 
 - Farmer registration.
-- Secure password hashing using bcrypt.
+- Password hashing using bcrypt.
 - Login credential verification.
 - JWT token generation.
-- Token-based authentication for protected routes.
-- Authenticated profile retrieval.
+- Protected API routes.
+- Authenticated farmer profile retrieval.
 
-### 2. Farmer Profile Module
+### 2. 🏢 Procurement Centre Management
 
-Allows authenticated farmers to access their registered profile information.
-
-- Retrieves farmer information from the database.
-- Uses JWT verification for protected profile requests.
-- Restricts access to authenticated users.
-
-### 3. Procurement Centre Module
-
-Provides information about agricultural procurement centres.
+Provides access to procurement centre information.
 
 - Retrieves procurement centre records.
-- Displays centre information through the frontend.
+- Displays centre details.
 - Helps farmers explore available procurement locations.
 
-### 4. Procurement Slot Module
+### 3. 📅 Procurement Slot Management
 
-Manages procurement slot information.
+Handles procurement slot information.
 
-- Retrieves available procurement slots.
-- Connects slot information with procurement centres.
-- Supports the booking workflow.
+- Retrieves available slots.
+- Connects slots with procurement centres.
+- Provides information required for booking.
 
-### 5. Booking Management Module
+### 4. 📝 Booking Management
 
-Provides booking-related functionality for farmers.
+Allows farmers to manage their procurement bookings.
 
-- Create procurement bookings.
+- Create new bookings.
 - Store booking information in MySQL.
-- Retrieve booking records.
-- Cancel existing bookings.
+- Retrieve existing bookings.
+- Cancel bookings.
 
-### 6. Database Management Module
+### 5. 🗄️ Database Management
 
-The MySQL database maintains structured information required by the application.
+MySQL is used to organise and maintain application data.
 
-| Database Table | Purpose |
+| Database Entity | Purpose |
 |---|---|
-| farmers | Stores farmer account information |
-| staff | Stores staff-related information |
-| procurement_centres | Stores procurement centre details |
-| procurement_slots | Stores available procurement slots |
-| bookings | Stores farmer booking information |
-| payment-related tables | Database foundation for future payment functionality |
+| Farmers | Stores farmer account information |
+| Staff | Stores staff-related information |
+| Procurement Centres | Stores procurement centre details |
+| Procurement Slots | Stores slot and scheduling information |
+| Bookings | Maintains farmer booking records |
+| Payment Records | Supports future payment-related functionality |
 
 ## 🔄 Application Workflow
 
 <div align="center">
 
-  <img src="https://img.shields.io/badge/01-Farmer_Registration-C8B6E2?style=flat-square"/>
+  <img src="https://img.shields.io/badge/01-Farmer_Registration-315C3B?style=flat-square"/>
   →
-  <img src="https://img.shields.io/badge/02-Login-E8A0BF?style=flat-square"/>
+  <img src="https://img.shields.io/badge/02-Login-6F9564?style=flat-square"/>
   →
-  <img src="https://img.shields.io/badge/03-Authentication-B19CD9?style=flat-square"/>
+  <img src="https://img.shields.io/badge/03-Authentication-B8CC9B?style=flat-square"/>
 
   <br/><br/>
 
-  <img src="https://img.shields.io/badge/04-View_Centres-C8B6E2?style=flat-square"/>
+  <img src="https://img.shields.io/badge/04-View_Centres-315C3B?style=flat-square"/>
   →
-  <img src="https://img.shields.io/badge/05-Select_Slot-E8A0BF?style=flat-square"/>
+  <img src="https://img.shields.io/badge/05-Select_Slot-6F9564?style=flat-square"/>
   →
-  <img src="https://img.shields.io/badge/06-Create_Booking-B19CD9?style=flat-square"/>
+  <img src="https://img.shields.io/badge/06-Book_Slot-C99A55?style=flat-square"/>
 
   <br/><br/>
 
-  <img src="https://img.shields.io/badge/07-Manage_Bookings-C8B6E2?style=flat-square"/>
+  <img src="https://img.shields.io/badge/07-Manage_Bookings-315C3B?style=flat-square"/>
 
 </div>
 
 ## 🗄️ Database Design
 
-KisanSetu uses MySQL to organise and maintain application data.
+KisanSetu uses MySQL as its relational database management system.
 
-The database is designed around the following entities:
+The database organises information into related entities to support the platform's operations.
 
-- **Farmers:** Stores user registration and account details.
-- **Staff:** Maintains staff-related records.
-- **Procurement Centres:** Contains centre information.
-- **Procurement Slots:** Stores slot availability and scheduling information.
-- **Bookings:** Maintains booking records and their associated farmer and slot information.
-- **Payment Records:** Provides the initial database foundation for future payment integration.
+**Main database entities:**
 
-The relational structure helps maintain consistency between farmers, procurement centres, slots, and bookings.
+- Farmers
+- Staff
+- Procurement Centres
+- Procurement Slots
+- Bookings
+- Payment-related records
 
-## 💻 Installation and Setup
+The relational database structure helps maintain consistency between farmer accounts, procurement centres, slots, and booking records.
 
-Follow these steps to run KisanSetu locally.
+## 💻 Installation & Setup
+
+Follow these steps to run KisanSetu on your local machine.
 
 ### Prerequisites
 
-- Node.js (LTS version recommended).
-- npm package manager.
+- Node.js and npm.
 - MySQL Server 8.0 or compatible.
 - Git.
 - VS Code or another code editor.
@@ -245,43 +245,43 @@ git clone https://github.com/Asthabisht299/KisanSetu.git
 cd KisanSetu
 ```
 
-### Step 2: Open the Project
-
-Open the cloned repository in VS Code.
-
-```bash
-code .
-```
-
-### Step 3: Install Frontend Dependencies
+### Step 2: Install Frontend Dependencies
 
 Navigate to the frontend directory containing `package.json`.
 
 ```bash
 cd frontend
+
 npm install
 ```
 
-Start the frontend development server:
+### Step 3: Configure the Frontend
 
-```bash
-npm run dev
+Create or update the frontend environment configuration if required.
+
+Example:
+
+```env
+VITE_API_URL=http://localhost:5000
 ```
 
-### Step 4: Configure the Backend
+Use the actual environment variable name expected by your frontend API configuration.
 
-Open a new terminal and navigate to the backend directory containing its `package.json`.
+### Step 4: Install Backend Dependencies
+
+Open another terminal and navigate to the backend directory.
 
 ```bash
 cd backend
+
 npm install
 ```
 
 ### Step 5: Configure Environment Variables
 
-Create a `.env` file in the backend directory.
+Create a `.env` file inside the backend directory.
 
-Example configuration:
+Example:
 
 ```env
 PORT=5000
@@ -295,127 +295,128 @@ DB_PORT=3306
 JWT_SECRET=your_secure_secret_key
 ```
 
-**Important:** These are example variable names. Match them with the actual names referenced in your backend configuration. Never upload your real `.env` file or database credentials to GitHub.
+**Important:** These are example environment variable names. Match them with your actual backend configuration. Never upload database passwords or JWT secrets to GitHub.
 
-### Step 6: Configure the MySQL Database
+### Step 6: Create the MySQL Database
 
 Open MySQL Workbench or your MySQL terminal.
-
-Create the database:
 
 ```sql
 CREATE DATABASE kisansetu;
 ```
 
-Import or execute the project's database schema to create the required tables.
+Import or execute the project's SQL schema to create the required tables.
 
-Make sure the backend database configuration matches your local MySQL credentials.
+### Step 7: Start the Backend
 
-### Step 7: Start the Backend Server
-
-From the backend directory, execute the development command defined in your backend `package.json`.
-
-For example, if a `dev` script is configured:
+From the backend directory, run the command configured in your `package.json`.
 
 ```bash
 npm run dev
 ```
 
-Alternatively, if the project uses a start script:
+Alternatively:
 
 ```bash
 npm start
 ```
 
-### Step 8: Verify the Backend
+### Step 8: Start the Frontend
 
-Open the following endpoint in your browser:
+From the frontend directory:
+
+```bash
+npm run dev
+```
+
+### Step 9: Verify the Application
+
+Open the local frontend URL displayed by Vite in your browser.
+
+Verify the backend health endpoint:
 
 ```text
 http://localhost:5000/api/health
 ```
 
-A successful response indicates that the backend health endpoint is responding.
+If the frontend, backend, and database are configured correctly, KisanSetu should be ready to use locally.
 
-### Step 9: Open KisanSetu
-
-Once both frontend and backend servers are running, open the local Vite URL displayed in your terminal.
-
-The application should now be accessible locally.
-
-## 🌐 Live Demo
+## 🌐 Live Application
 
 <div align="center">
 
-  <img src="https://img.shields.io/badge/INTERACTIVE_APPLICATION-Live_Demo-B19CD9?style=for-the-badge&logo=vercel&logoColor=white"/>
+  <img src="https://img.shields.io/badge/SMART_AGRICULTURE-ONLINE_PLATFORM-315C3B?style=for-the-badge&logo=vercel&logoColor=white"/>
 
-  <p><b>Explore the KisanSetu Farmer Platform!</b></p>
+  <p><b>Explore the KisanSetu Farmer Platform</b></p>
 
   <a href="https://kisan-setu-blush.vercel.app/">
-    <img src="https://img.shields.io/badge/♡_OPEN_KISANSETU-Visit_Live_Project-E8A0BF?style=for-the-badge&logo=vercel&logoColor=white" alt="Open KisanSetu"/>
+    <img src="https://img.shields.io/badge/🌾_OPEN_KISANSETU-Visit_Live_Project-6F9564?style=for-the-badge&logo=vercel&logoColor=white"/>
   </a>
 
-  <p><i>୨୧ Experience the farmer-oriented interface and explore the platform. 🌱</i></p>
+  <br/><br/>
+
+  <p><i>Bringing farmers and technology closer, one connection at a time. 🌱</i></p>
 
 </div>
 
 **GitHub Repository:**  
 https://github.com/Asthabisht299/KisanSetu
 
-*Note: The frontend live demo and backend/database availability are separate. Features requiring a running backend and database depend on the corresponding deployment configuration.*
+*Note: The frontend demo is hosted separately from the backend and database. Features requiring backend connectivity depend on the deployed services being available.*
 
 ## 🔐 Security Considerations
 
-Security is an important part of KisanSetu's backend implementation.
+Security is an important part of the KisanSetu backend.
 
-- Passwords are hashed using bcrypt rather than stored as plain text.
-- JWT tokens are used for authentication.
-- Protected endpoints require valid authentication.
-- Environment variables are used to manage sensitive configuration.
+- Passwords are hashed using bcrypt.
+- JWT is used for token-based authentication.
+- Protected routes require valid authentication.
+- Environment variables are used for sensitive configuration.
 - CORS is configured for frontend-backend communication.
-- Database operations are handled through the backend.
+- Database queries are handled through the backend.
 
-## ⚠️ Current Development Status & Limitations
+## ⚠️ Current Development Status
 
-KisanSetu is an evolving full-stack project and is currently developed as a working prototype.
+KisanSetu is a working prototype that is still evolving.
 
-Some features are implemented, while other features are still under development.
-
-**Current implementation:**
+### Implemented Functionality
 - Farmer registration and login.
 - JWT-based authentication.
+- Password hashing.
 - Farmer profile retrieval.
-- Procurement centre and slot APIs.
-- Booking management foundation.
-- MySQL database integration.
-- Frontend and backend application structure.
+- Procurement centre APIs.
+- Procurement slot APIs.
+- Booking-related backend functionality.
+- MySQL database connectivity.
+- React frontend and Express backend integration.
 
-**Areas still requiring further development:**
-- Complete end-to-end deployment and production verification.
-- Aadhaar connectivity and identity verification.
-- Payment gateway integration.
-- Complete staff-side dashboard and management functionality.
-- Additional validation, error handling, and security testing.
-- Comprehensive automated testing.
+### Further Development
+- Complete end-to-end production deployment verification.
+- Aadhaar-based identity verification through authorised services.
+- Secure payment gateway integration.
+- Complete staff-side management dashboard.
+- Additional automated testing.
+- Improved validation and error handling.
 
-**Disclaimer:** KisanSetu is an educational and developmental project. It is not an officially certified government agricultural platform, and Aadhaar verification or payment processing should not be considered operational until the corresponding integrations are implemented and verified.
+**Disclaimer:** KisanSetu is an educational project and is not an officially certified government agricultural platform. Aadhaar verification and payment processing should not be considered operational until their integrations are completed and verified.
 
 ## 🚀 Future Enhancements
 
-The project can be expanded with the following features:
+KisanSetu can be expanded with additional features to improve its usefulness for farmers.
 
-- **Aadhaar Integration:** Explore secure identity verification through authorised integration services.
-- **Online Payments:** Implement a secure payment gateway when required.
-- **Staff Dashboard:** Provide staff with tools to manage procurement centres, slots, and bookings.
-- **Booking Notifications:** Send booking confirmations and status updates.
-- **Multilingual Support:** Introduce regional language options for better accessibility.
-- **Weather Integration:** Provide useful weather information for farmers.
-- **Advanced Analytics:** Generate reports and insights from procurement activities.
-- **Improved Accessibility:** Optimise the platform for different devices and users with varying technical abilities.
+- 🌾 **Aadhaar Integration:** Explore secure identity verification using authorised services.
+- 💳 **Online Payments:** Integrate a secure payment gateway.
+- 🏢 **Staff Dashboard:** Allow staff to manage procurement centres, slots, and bookings.
+- 📲 **Notifications:** Introduce booking confirmations and status updates.
+- 🌐 **Multilingual Support:** Support regional languages for better accessibility.
+- ☀️ **Weather Integration:** Display useful weather information.
+- 📊 **Analytics Dashboard:** Generate procurement and booking reports.
+- 📱 **Mobile Optimisation:** Improve accessibility across mobile devices.
+- 🌱 **Expanded Agricultural Services:** Explore additional digital services for farmers.
 
 ## 📂 Project Structure
 
-The project is organised into frontend, backend, database, and supporting resources.
+The project follows a frontend-backend architecture.
 
 ```text
 KisanSetu/
@@ -452,43 +453,42 @@ KisanSetu/
 └── .gitignore
 ```
 
-*Note: This is a logical representation of the project structure. Adjust directory and file names to match the actual repository.*
+*Note: This is a representative structure. Update it to reflect the exact files and directories in your repository.*
 
-## 🌷 Project Objectives
+## 🎯 Project Objectives
 
-The main objectives of KisanSetu are:
-
-1. To develop a digital platform that simplifies access to agricultural procurement services.
-2. To provide farmers with an organised booking mechanism.
-3. To implement secure user authentication and profile management.
-4. To connect frontend and backend services using REST APIs.
-5. To manage application data using a relational MySQL database.
-6. To explore how full-stack web technologies can address practical agricultural problems.
+1. Develop a digital platform to simplify access to agricultural procurement services.
+2. Provide farmers with an organised booking mechanism.
+3. Implement secure authentication and profile management.
+4. Connect frontend and backend using REST APIs.
+5. Manage application data through a relational MySQL database.
+6. Apply full-stack development concepts to a real-world agricultural problem.
+7. Explore how digital technology can support agricultural accessibility and efficiency.
 
 ## 🎓 Academic Project Information
 
 | Detail | Information |
 |---|---|
 | Project Name | KisanSetu |
-| Domain | Full-Stack Web Development |
-| Application Type | Web-Based Agricultural Platform |
+| Domain | Smart Agriculture |
+| Project Type | Full-Stack Web Application |
 | Frontend | React.js, Vite |
 | Backend | Node.js, Express.js |
 | Database | MySQL |
 | Authentication | JWT, bcrypt |
-| Development Tools | VS Code, Git, GitHub |
-| Project Status | Working Prototype / In Development |
+| Deployment | Vercel, Railway infrastructure |
+| Status | Working Prototype / In Development |
 
 ## 🤝 Contributing
 
-Contributions and suggestions are welcome!
+Suggestions and contributions are welcome!
 
-If you would like to improve KisanSetu:
+If you would like to contribute:
 
 1. Fork the repository.
 2. Create a new feature branch.
-3. Implement your changes.
-4. Test the changes locally.
+3. Make your changes.
+4. Test the implementation.
 5. Submit a pull request.
 
 ```bash
@@ -501,34 +501,40 @@ git commit -m "Add: your feature description"
 git push origin feature/your-feature-name
 ```
 
-## 💗 Acknowledgements
+## 🌿 Acknowledgements
 
-This project represents an effort to explore how technology can make essential agricultural services more accessible and organised.
+KisanSetu is inspired by the importance of agriculture and the opportunities technology provides to make essential services more accessible.
 
-Special thanks to the learning resources, developer communities, and open-source technologies that support the development of this project.
+Special thanks to the open-source developer community and the technologies that make this project possible.
 
 ---
 
-## 🎀 Project Note
+## 🌾 Growing a Smarter Agricultural Future
 
-KisanSetu is developed as a B.Tech Computer Science and Engineering project with the goal of applying full-stack development concepts to a practical agricultural use case.
+KisanSetu represents an effort to connect traditional agricultural needs with modern digital solutions.
 
-It represents an exploration of frontend development, backend API integration, database management, authentication, and real-world problem-solving.
+Through full-stack development, database integration, and secure authentication, the project explores how technology can simplify procurement services and support farmers.
 
 <div align="center">
 
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:C8B6E2,50:E8A0BF,100:B19CD9&height=3" width="85%"/>
-
-  <br/>
-
-  <i>୨୧ Building bridges between farmers and technology, one step at a time. ♡</i>
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:315C3B,50:6F9564,100:B8CC9B&height=4" width="90%"/>
 
   <br/><br/>
 
-  <img src="https://img.shields.io/badge/♡_KISANSETU-Smart_Farming_Better_Future-B19CD9?style=for-the-badge&logo=leaflet&logoColor=white"/>
+  <h3>🌱 KisanSetu</h3>
+
+  <p><b>Empowering Farmers. Connecting Communities. Growing Together.</b></p>
+
+  <i>From the soil to the digital world, building a better tomorrow. 🌾</i>
 
   <br/><br/>
 
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:C8B6E2,50:E8A0BF,100:B19CD9&height=120&section=footer" width="100%" alt="Pastel pink and lavender footer"/>
+  <a href="https://kisan-setu-blush.vercel.app/">
+    <img src="https://img.shields.io/badge/🌾_EXPLORE_KISANSETU-315C3B?style=for-the-badge&logo=vercel&logoColor=white"/>
+  </a>
+
+  <br/><br/>
+
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:315C3B,50:6F9564,100:B8CC9B&height=120&section=footer" width="100%" alt="Forest green and sage green footer"/>
 
 </div>
