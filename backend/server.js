@@ -5,6 +5,7 @@ const cors = require("cors");
 const mysql = require("mysql2/promise");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
+const { sendBookingSms } = require("./services/msg91Service");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -676,19 +677,29 @@ app.patch(
       );
 
       const [farmerRows] = await connection.execute(
-        "SELECT farmer_id, booking_reference FROM bookings WHERE id = ?",
+        `SELECT b.farmer_id, b.booking_reference, f.phone
+         FROM bookings b JOIN farmers f ON f.id = b.farmer_id
+         WHERE b.id = ?`,
         [bookingId]
       );
+      let smsDetails = null;
       if (farmerRows.length) {
         const statusLabel = newStatus.replaceAll("_", " ");
         await connection.execute(
           "INSERT INTO farmer_notifications (farmer_id, booking_id, notification_type, title, message) VALUES (?, ?, 'booking_status', 'Booking status updated', ?)",
           [farmerRows[0].farmer_id, bookingId, `Your booking ${farmerRows[0].booking_reference || "#" + bookingId} is now ${statusLabel}.`]
         );
+        smsDetails = { phone: farmerRows[0].phone, bookingReference: farmerRows[0].booking_reference || String(bookingId), status: statusLabel };
       }
 
       await connection.commit();
       transactionStarted = false;
+
+      if (smsDetails) {
+        void sendBookingSms(smsDetails).catch((smsError) => {
+          console.error("Booking status SMS failed:", smsError.message);
+        });
+      }
 
       return res.json({
         success: true,
@@ -810,8 +821,17 @@ app.post("/api/bookings", authenticateToken, async (req, res) => {
       "INSERT INTO farmer_notifications (farmer_id, booking_id, notification_type, title, message) VALUES (?, ?, 'booking_created', 'Booking received', ?)",
       [req.farmerId, result.insertId, `Your booking ${bookingReference} has been received and is awaiting confirmation.`]
     );
+    const [farmerRows] = await connection.execute(
+      "SELECT phone FROM farmers WHERE id = ? LIMIT 1", [req.farmerId]
+    );
+    const smsPhone = farmerRows.length ? farmerRows[0].phone : null;
 
     await connection.commit();
+
+    if (smsPhone) {
+      void sendBookingSms({ phone: smsPhone, bookingReference, status: "received and awaiting confirmation" })
+        .catch((smsError) => console.error("Booking creation SMS failed:", smsError.message));
+    }
 
     res.status(201).json({
       success: true,
