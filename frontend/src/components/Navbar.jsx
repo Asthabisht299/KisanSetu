@@ -72,7 +72,11 @@ export default function Navbar() {
         {menuOpen ? (isHindi ? "बंद करें ✕" : "Close ✕") : (isHindi ? "मेन्यू ☰" : "Menu ☰")}
       </button>
 
-      <nav id="primary-navigation" className={\`nav-links \${menuOpen ? "is-open" : ""}\`} aria-label="Main navigation">
+      <nav
+        id="primary-navigation"
+        className={`nav-links ${menuOpen ? "is-open" : ""}`}
+        aria-label="Main navigation"
+      >
         {isManager ? (
           <>
             {navLink("/manager-dashboard", "Dashboard", "डैशबोर्ड")}
