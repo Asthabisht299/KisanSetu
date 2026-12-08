@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
 import "./HelpCentre.css";
@@ -50,6 +50,7 @@ export default function HelpCentre() {
   const t = content[hi ? "hi" : "en"];
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
+  useEffect(() => setCategory("all"), [hi]);
   const filtered = useMemo(() => t.faqs.filter(([group, question, answer]) => {
     const categoryMatch = category === "all" || group === category;
     const textMatch = (group + " " + question + " " + answer).toLowerCase().includes(query.trim().toLowerCase());
