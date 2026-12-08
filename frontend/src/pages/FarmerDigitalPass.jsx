@@ -12,6 +12,7 @@ export default function FarmerDigitalPass() {
   const [farmer, setFarmer] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [passCode, setPassCode] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -28,7 +29,17 @@ export default function FarmerDigitalPass() {
           return;
         }
         if (!response.ok || !data.success || !data.farmer) throw new Error(data.message || "Unable to load your farmer pass.");
-        if (active) setFarmer(data.farmer);
+        if (active) {
+          setFarmer(data.farmer);
+          let savedCode = localStorage.getItem("kisansetuPassCode");
+          if (!savedCode) {
+            const bytes = new Uint8Array(6);
+            window.crypto.getRandomValues(bytes);
+            savedCode = `KS-${Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("").toUpperCase()}`;
+            localStorage.setItem("kisansetuPassCode", savedCode);
+          }
+          setPassCode(savedCode);
+        }
       } catch (err) {
         if (active) setError(err.message || "Unable to load your farmer pass.");
       } finally {
@@ -72,7 +83,7 @@ export default function FarmerDigitalPass() {
           </div>
           <div className="pass-card-bottom">
             <div><span>{hi ? "पास नंबर" : "PASS NUMBER"}</span><strong>{passCode}</strong></div>
-            <div><span>{hi ? "रजिस्टर्ड मोबाइल" : "REGISTERED PHONE"}</span><strong>{farmer.phone || "—"}</strong></div>
+            <div><span>{hi ? "रजिस्टर्ड मोबाइल" : "REGISTERED PHONE"}</span><strong>{farmer.phone ? `••••••${String(farmer.phone).slice(-4)}` : "—"}</strong></div>
           </div>
           <div className="pass-card-footer"><span>🌱 {hi ? "किसानों को खरीद केंद्रों से जोड़ना" : "Connecting Farmers to Procurement"}</span><span>{hi ? "सुरक्षित रखें" : "KEEP IT SAFE"}</span></div>
         </section>
@@ -83,8 +94,8 @@ export default function FarmerDigitalPass() {
           <Link to="/profile">👤 {hi ? "प्रोफ़ाइल अपडेट करें" : "Update profile"}</Link>
         </div>
         <p className="pass-disclaimer">{hi
-          ? "ध्यान दें: QR में केवल किसानसेतु पास नंबर है। यह आधार नंबर, भुगतान प्रमाण या लाइव पहचान/बुकिंग सत्यापन नहीं है। केंद्र पर स्कैन करके सत्यापन की सुविधा अभी उपलब्ध नहीं है।"
-          : "Important: The QR contains only your KisanSetu pass code. It is not an Aadhaar number, proof of payment, or live identity/booking verification. Centre-side QR scanning is not enabled yet."}</p>
+          ? "ध्यान दें: QR में केवल एक रैंडम लोकल पास रेफरेंस है। यह डेटाबेस ID, आधार नंबर, भुगतान प्रमाण या लाइव पहचान/बुकिंग सत्यापन से जुड़ा नहीं है। केंद्र पर QR स्कैन करके सत्यापन की सुविधा अभी उपलब्ध नहीं है।"
+          : "Important: The QR contains a random local pass reference only. It is not linked to your database ID, Aadhaar number, proof of payment, or live identity/booking verification. Centre-side QR scanning is not enabled yet."}</p>
       </> : null}
   </main>;
 }
