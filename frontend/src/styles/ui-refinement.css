@@ -516,7 +516,7 @@ summary:focus-visible {
 .pass-card-bottom strong{display:block;margin-top:7px;color:#31553b;font-size:13px;overflow-wrap:anywhere}
 .pass-card-footer{display:flex;justify-content:space-between;gap:10px;padding:14px 25px;color:#789078;font-size:9px;font-weight:700}
 .pass-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:20px auto}
-.pass-actions button,.pass-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:10px 15px;border:1px solid #d8e5d4;border-radius:10px;background:#fff;color:#285c3a;font:700 12px inherit;text-decoration:none;cursor:pointer}
+.pass-actions button,.pass-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:10px 15px;border:1px solid #d8e5d4;border-radius:10px;background:#fff;color:#285c3a;font-family:inherit;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer}
 .pass-actions button{background:#176b45;color:#fff;border-color:#176b45}
 .pass-disclaimer{max-width:720px;margin:12px auto 0;padding:13px 15px;border:1px solid #f0e2c7;border-radius:11px;background:#fffaf0;color:#806537;font-size:11px;line-height:1.7}
 .pass-state{max-width:720px;margin:30px auto;padding:28px;border:1px solid #e1e9dd;border-radius:15px;background:#fff;color:#607260;text-align:center}
