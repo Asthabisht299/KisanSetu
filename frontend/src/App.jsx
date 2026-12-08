@@ -20,6 +20,7 @@ import ManagerDashboard from "./pages/ManagerDashboard";
 import { LanguageProvider } from "./context/LanguageContext";
 
 import "./index.css";
+import "./styles/ui-refinement.css";
 
 export default function App() {
   return (
