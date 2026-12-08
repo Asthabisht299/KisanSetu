@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
-import "./FarmerDigitalPass.css";
 
 const API = "https://kisansetu-0gfp.onrender.com/api";
 
@@ -50,7 +49,6 @@ export default function FarmerDigitalPass() {
     return () => { active = false; };
   }, [navigate]);
 
-  const passCode = farmer?.id ? `KS-F-${String(farmer.id).padStart(6, "0")}` : "";
   const qrValue = encodeURIComponent(`KisanSetu Farmer Pass: ${passCode}`);
   const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=12&data=${qrValue}`;
 
