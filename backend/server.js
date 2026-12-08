@@ -5,13 +5,22 @@ const cors = require("cors");
 const mysql = require("mysql2/promise");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
+const { sendBookingSms } = require("./services/msg91Service");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
 // -------------------- MIDDLEWARE --------------------
 
-app.use(cors({ origin: "http://localhost:5173" }));
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://kisan-setu-blush.vercel.app",
+    ],
+  })
+);
+
 app.use(express.json());
 
 // -------------------- DATABASE CONNECTION --------------------
@@ -21,10 +30,15 @@ const db = mysql.createPool({
   user: process.env.DB_USER || "root",
   password: process.env.DB_PASSWORD || "",
   database: process.env.DB_NAME || "kisansetu",
+  port: Number(process.env.DB_PORT || 3306),
+
+  ssl: process.env.DB_SSL === "true"
+    ? { minVersion: "TLSv1.2" }
+    : undefined,
+
   waitForConnections: true,
   connectionLimit: 10,
 });
-
 // -------------------- BASIC ROUTES --------------------
 
 app.get("/", (req, res) => {
@@ -662,14 +676,34 @@ app.patch(
       }
 
       await connection.execute(
-        `UPDATE bookings
-         SET status = ?
-         WHERE id = ?`,
+        `UPDATE bookings SET status = ? WHERE id = ?`,
         [newStatus, bookingId]
       );
 
+      const [farmerRows] = await connection.execute(
+        `SELECT b.farmer_id, b.booking_reference, f.phone
+         FROM bookings b JOIN farmers f ON f.id = b.farmer_id
+         WHERE b.id = ?`,
+        [bookingId]
+      );
+      let smsDetails = null;
+      if (farmerRows.length) {
+        const statusLabel = newStatus.replaceAll("_", " ");
+        await connection.execute(
+          "INSERT INTO farmer_notifications (farmer_id, booking_id, notification_type, title, message) VALUES (?, ?, 'booking_status', 'Booking status updated', ?)",
+          [farmerRows[0].farmer_id, bookingId, `Your booking ${farmerRows[0].booking_reference || "#" + bookingId} is now ${statusLabel}.`]
+        );
+        smsDetails = { phone: farmerRows[0].phone, bookingReference: farmerRows[0].booking_reference || String(bookingId), status: statusLabel };
+      }
+
       await connection.commit();
       transactionStarted = false;
+
+      if (smsDetails) {
+        void sendBookingSms(smsDetails).catch((smsError) => {
+          console.error("Booking status SMS failed:", smsError.message);
+        });
+      }
 
       return res.json({
         success: true,
@@ -787,7 +821,21 @@ app.post("/api/bookings", authenticateToken, async (req, res) => {
       [quantity, slotId]
     );
 
+    await connection.execute(
+      "INSERT INTO farmer_notifications (farmer_id, booking_id, notification_type, title, message) VALUES (?, ?, 'booking_created', 'Booking received', ?)",
+      [req.farmerId, result.insertId, `Your booking ${bookingReference} has been received and is awaiting confirmation.`]
+    );
+    const [farmerRows] = await connection.execute(
+      "SELECT phone FROM farmers WHERE id = ? LIMIT 1", [req.farmerId]
+    );
+    const smsPhone = farmerRows.length ? farmerRows[0].phone : null;
+
     await connection.commit();
+
+    if (smsPhone) {
+      void sendBookingSms({ phone: smsPhone, bookingReference, status: "received and awaiting confirmation" })
+        .catch((smsError) => console.error("Booking creation SMS failed:", smsError.message));
+    }
 
     res.status(201).json({
       success: true,
@@ -953,7 +1001,7 @@ app.patch(
 app.get("/api/farmers/me", authenticateToken, async (req, res) => {
   try {
     const [farmers] = await db.execute(
-      `SELECT id, full_name, phone, preferred_language, created_at
+      `SELECT id, full_name, phone, preferred_language, village, district, state, pincode, address, created_at
        FROM farmers
        WHERE id = ?`,
       [req.farmerId]
@@ -1324,8 +1372,307 @@ app.get(
   }
 );
 
+
+
+
+
+// -------------------- FARMER PROFILE MANAGEMENT --------------------
+
+app.put("/api/farmers/me", authenticateToken, async (req, res) => {
+  try {
+    const fields = ["full_name", "preferred_language", "village", "district", "state", "pincode", "address"];
+    const values = fields.map((field) => req.body[field] === undefined ? null : String(req.body[field]).trim());
+    const [current] = await db.execute("SELECT id FROM farmers WHERE id = ? LIMIT 1", [req.farmerId]);
+    if (!current.length) return res.status(404).json({ success: false, message: "Farmer account not found." });
+
+    const [nameRows] = await db.execute("SELECT full_name FROM farmers WHERE id = ?", [req.farmerId]);
+    const name = req.body.full_name === undefined ? nameRows[0].full_name : String(req.body.full_name).trim();
+    if (name.length < 2 || name.length > 100) return res.status(400).json({ success: false, message: "Name must be between 2 and 100 characters." });
+    const language = req.body.preferred_language === undefined ? null : req.body.preferred_language;
+    if (language && !["en", "hi"].includes(language)) return res.status(400).json({ success: false, message: "Choose a supported language." });
+    const pincode = req.body.pincode === undefined ? null : String(req.body.pincode).trim();
+    if (pincode && !/^\\d{6}$/.test(pincode)) return res.status(400).json({ success: false, message: "Enter a valid 6-digit PIN code." });
+
+    await db.execute(
+      `UPDATE farmers SET full_name = ?, preferred_language = COALESCE(?, preferred_language),
+       village = ?, district = ?, state = ?, pincode = ?, address = ? WHERE id = ?`,
+      [name, language, req.body.village ?? null, req.body.district ?? null, req.body.state ?? null, pincode, req.body.address ?? null, req.farmerId]
+    );
+    const [farmers] = await db.execute(
+      "SELECT id, full_name, phone, preferred_language, village, district, state, pincode, address, created_at FROM farmers WHERE id = ?",
+      [req.farmerId]
+    );
+    return res.json({ success: true, farmer: farmers[0] });
+  } catch (error) {
+    console.error("Update farmer profile error:", error.message);
+    return res.status(500).json({ success: false, message: "Unable to update farmer profile." });
+  }
+});
+
+app.get("/api/farmers/me/documents", authenticateToken, async (req, res) => {
+  try {
+    const [documents] = await db.execute(
+      "SELECT id, document_type, display_name, verification_status, consent_confirmed, notes, created_at, updated_at FROM farmer_documents WHERE farmer_id = ? ORDER BY created_at DESC",
+      [req.farmerId]
+    );
+    return res.json({ success: true, documents });
+  } catch (error) {
+    console.error("Farmer documents error:", error.message);
+    return res.status(500).json({ success: false, message: "Unable to load document records." });
+  }
+});
+
+app.post("/api/farmers/me/documents", authenticateToken, async (req, res) => {
+  try {
+    const allowedTypes = ["land_record", "bank_proof", "identity_verified_offline", "other"];
+    const { document_type, display_name, consent_confirmed, notes } = req.body;
+    const name = typeof display_name === "string" ? display_name.trim() : "";
+    if (!allowedTypes.includes(document_type) || name.length < 2 || name.length > 120 || consent_confirmed !== true) {
+      return res.status(400).json({ success: false, message: "Choose a document type, enter a name, and confirm your consent." });
+    }
+    const [result] = await db.execute(
+      "INSERT INTO farmer_documents (farmer_id, document_type, display_name, consent_confirmed, notes) VALUES (?, ?, ?, TRUE, ?)",
+      [req.farmerId, document_type, name, typeof notes === "string" ? notes.trim().slice(0, 255) : null]
+    );
+    return res.status(201).json({ success: true, documentId: result.insertId, message: "Document record added. This does not upload or store the document file." });
+  } catch (error) {
+    console.error("Add farmer document record error:", error.message);
+    return res.status(500).json({ success: false, message: "Unable to add document record." });
+  }
+});
+
+// -------------------- MANAGER SLOT EDITING AND REPORTS --------------------
+
+app.put("/api/manager/slots/:id", authenticateStaffToken, async (req, res) => {
+  if (req.staffRole !== "manager") return res.status(403).json({ success: false, message: "Manager access required." });
+  const slotId = Number(req.params.id);
+  const { crop_type, slot_date, start_time, end_time, capacity_quintals } = req.body;
+  const capacity = Number(capacity_quintals);
+  if (!Number.isInteger(slotId) || slotId <= 0 || typeof crop_type !== "string" || !crop_type.trim() ||
+      typeof slot_date !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(slot_date) ||
+      typeof start_time !== "string" || !/^([01]\\d|2[0-3]):[0-5]\\d$/.test(start_time) ||
+      typeof end_time !== "string" || !/^([01]\\d|2[0-3]):[0-5]\\d$/.test(end_time) ||
+      start_time >= end_time || !Number.isFinite(capacity) || capacity <= 0) {
+    return res.status(400).json({ success: false, message: "Enter valid slot details." });
+  }
+  let connection;
+  try {
+    connection = await db.getConnection();
+    await connection.beginTransaction();
+    const [slots] = await connection.execute("SELECT id, booked_quintals FROM procurement_slots WHERE id = ? AND centre_id = ? FOR UPDATE", [slotId, req.centreId]);
+    if (!slots.length) { await connection.rollback(); return res.status(404).json({ success: false, message: "Slot not found." }); }
+    if (capacity < Number(slots[0].booked_quintals)) { await connection.rollback(); return res.status(409).json({ success: false, message: "Capacity cannot be lower than the quantity already booked." }); }
+    const [overlaps] = await connection.execute(
+      "SELECT id FROM procurement_slots WHERE centre_id = ? AND slot_date = ? AND id <> ? AND status <> 'cancelled' AND start_time < ? AND end_time > ? LIMIT 1",
+      [req.centreId, slot_date, slotId, end_time, start_time]
+    );
+    if (overlaps.length) { await connection.rollback(); return res.status(409).json({ success: false, message: "This time overlaps another slot at your centre." }); }
+    await connection.execute(
+      "UPDATE procurement_slots SET crop_type = ?, slot_date = ?, start_time = ?, end_time = ?, capacity_quintals = ? WHERE id = ? AND centre_id = ?",
+      [crop_type.trim(), slot_date, start_time, end_time, capacity, slotId, req.centreId]
+    );
+    await connection.commit();
+    return res.json({ success: true, message: "Slot updated successfully." });
+  } catch (error) {
+    if (connection) await connection.rollback();
+    console.error("Manager slot edit error:", error.message);
+    return res.status(500).json({ success: false, message: "Unable to update slot." });
+  } finally { if (connection) connection.release(); }
+});
+
+app.delete("/api/manager/slots/:id", authenticateStaffToken, async (req, res) => {
+  if (req.staffRole !== "manager") return res.status(403).json({ success: false, message: "Manager access required." });
+  const slotId = Number(req.params.id);
+  if (!Number.isInteger(slotId) || slotId <= 0) return res.status(400).json({ success: false, message: "Invalid slot ID." });
+  try {
+    const [result] = await db.execute(
+      "UPDATE procurement_slots SET status = 'cancelled' WHERE id = ? AND centre_id = ? AND status IN ('open', 'closed') AND booked_quintals = 0",
+      [slotId, req.centreId]
+    );
+    if (!result.affectedRows) return res.status(409).json({ success: false, message: "Only unbooked open or closed slots can be cancelled. Slots with bookings must be handled individually." });
+    return res.json({ success: true, message: "Slot cancelled successfully." });
+  } catch (error) {
+    console.error("Manager slot cancel error:", error.message);
+    return res.status(500).json({ success: false, message: "Unable to cancel slot." });
+  }
+});
+
+app.get("/api/manager/reports", authenticateStaffToken, async (req, res) => {
+  if (req.staffRole !== "manager") return res.status(403).json({ success: false, message: "Manager access required." });
+  try {
+    const [summaryRows] = await db.execute(
+      `SELECT
+        (SELECT COUNT(*) FROM procurement_slots WHERE centre_id = ?) AS total_slots,
+        (SELECT COALESCE(SUM(capacity_quintals), 0) FROM procurement_slots WHERE centre_id = ?) AS total_capacity,
+        (SELECT COALESCE(SUM(booked_quintals), 0) FROM procurement_slots WHERE centre_id = ?) AS booked_quantity,
+        (SELECT COUNT(*) FROM bookings b JOIN procurement_slots ps ON ps.id = b.slot_id WHERE ps.centre_id = ?) AS total_bookings,
+        (SELECT COUNT(*) FROM bookings b JOIN procurement_slots ps ON ps.id = b.slot_id WHERE ps.centre_id = ? AND b.status = 'completed') AS completed_bookings`,
+      [req.centreId, req.centreId, req.centreId, req.centreId, req.centreId]
+    );
+    const [byCrop] = await db.execute(
+      `SELECT ps.crop_type, COUNT(DISTINCT ps.id) AS slots,
+        COUNT(b.id) AS bookings, COALESCE(SUM(b.quantity_quintals), 0) AS quantity
+       FROM procurement_slots ps LEFT JOIN bookings b ON b.slot_id = ps.id
+       WHERE ps.centre_id = ? GROUP BY ps.crop_type ORDER BY ps.crop_type`,
+      [req.centreId]
+    );
+    return res.json({ success: true, summary: summaryRows[0], byCrop });
+  } catch (error) {
+    console.error("Manager reports error:", error.message);
+    return res.status(500).json({ success: false, message: "Unable to load manager reports." });
+  }
+});
+
+// -------------------- MANAGER STAFF DIRECTORY --------------------
+
+app.get("/api/manager/staff", authenticateStaffToken, async (req, res) => {
+  if (req.staffRole !== "manager") return res.status(403).json({ success: false, message: "Manager access required." });
+  try {
+    const [staff] = await db.execute(
+      "SELECT id, full_name, phone, role, is_active, created_at FROM staff WHERE centre_id = ? ORDER BY role, full_name",
+      [req.centreId]
+    );
+    return res.json({ success: true, staff });
+  } catch (error) {
+    console.error("Manager staff list error:", error.message);
+    return res.status(500).json({ success: false, message: "Unable to load staff." });
+  }
+});
+
+app.post("/api/manager/staff", authenticateStaffToken, async (req, res) => {
+  if (req.staffRole !== "manager") return res.status(403).json({ success: false, message: "Manager access required." });
+  const { full_name, phone, password } = req.body;
+  const name = typeof full_name === "string" ? full_name.trim() : "";
+  const cleanPhone = typeof phone === "string" ? phone.trim() : "";
+  if (name.length < 2 || name.length > 100 || !/^\\+?[0-9]{10,15}$/.test(cleanPhone) || typeof password !== "string" || password.length < 8 || password.length > 72) {
+    return res.status(400).json({ success: false, message: "Enter a valid name, phone number and password (8–72 characters)." });
+  }
+  try {
+    const hash = await bcrypt.hash(password, 12);
+    const [result] = await db.execute(
+      "INSERT INTO staff (full_name, phone, password_hash, centre_id, role, is_active) VALUES (?, ?, ?, ?, 'staff', TRUE)",
+      [name, cleanPhone, hash, req.centreId]
+    );
+    return res.status(201).json({ success: true, staffId: result.insertId, message: "Staff account created." });
+  } catch (error) {
+    if (error.code === "ER_DUP_ENTRY") return res.status(409).json({ success: false, message: "This phone number is already in use." });
+    console.error("Create staff error:", error.message);
+    return res.status(500).json({ success: false, message: "Unable to create staff account." });
+  }
+});
+
+app.patch("/api/manager/staff/:id/status", authenticateStaffToken, async (req, res) => {
+  if (req.staffRole !== "manager") return res.status(403).json({ success: false, message: "Manager access required." });
+  const staffId = Number(req.params.id);
+  const { is_active } = req.body;
+  if (!Number.isInteger(staffId) || staffId <= 0 || typeof is_active !== "boolean") return res.status(400).json({ success: false, message: "Invalid staff status." });
+  if (staffId === Number(req.staffId)) return res.status(400).json({ success: false, message: "You cannot deactivate your own account." });
+  try {
+    const [result] = await db.execute("UPDATE staff SET is_active = ? WHERE id = ? AND centre_id = ? AND role = 'staff'", [is_active, staffId, req.centreId]);
+    if (!result.affectedRows) return res.status(404).json({ success: false, message: "Staff account not found." });
+    return res.json({ success: true, message: "Staff status updated." });
+  } catch (error) {
+    console.error("Update staff status error:", error.message);
+    return res.status(500).json({ success: false, message: "Unable to update staff status." });
+  }
+});
+
+// -------------------- FARMER PAYMENT HISTORY --------------------
+
+
+
+// -------------------- FARMER NOTIFICATIONS --------------------
+
+app.get("/api/notifications/my", authenticateToken, async (req, res) => {
+  try {
+    const [notifications] = await db.execute(
+      "SELECT id, booking_id, notification_type, title, message, is_read, created_at, read_at FROM farmer_notifications WHERE farmer_id = ? ORDER BY created_at DESC LIMIT 100",
+      [req.farmerId]
+    );
+    const [counts] = await db.execute(
+      "SELECT COUNT(*) AS unread_count FROM farmer_notifications WHERE farmer_id = ? AND is_read = FALSE",
+      [req.farmerId]
+    );
+    return res.json({ success: true, notifications, unread_count: counts[0].unread_count });
+  } catch (error) {
+    console.error("Farmer notifications error:", error.message);
+    return res.status(500).json({ success: false, message: "Unable to load notifications." });
+  }
+});
+
+app.patch("/api/notifications/:id/read", authenticateToken, async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id <= 0) return res.status(400).json({ success: false, message: "Invalid notification ID." });
+  try {
+    const [result] = await db.execute(
+      "UPDATE farmer_notifications SET is_read = TRUE, read_at = CURRENT_TIMESTAMP WHERE id = ? AND farmer_id = ?",
+      [id, req.farmerId]
+    );
+    if (!result.affectedRows) return res.status(404).json({ success: false, message: "Notification not found." });
+    return res.json({ success: true, message: "Notification marked as read." });
+  } catch (error) {
+    console.error("Mark notification read error:", error.message);
+    return res.status(500).json({ success: false, message: "Unable to update notification." });
+  }
+});
+
+app.patch("/api/notifications/read-all", authenticateToken, async (req, res) => {
+  try {
+    await db.execute(
+      "UPDATE farmer_notifications SET is_read = TRUE, read_at = CURRENT_TIMESTAMP WHERE farmer_id = ? AND is_read = FALSE",
+      [req.farmerId]
+    );
+    return res.json({ success: true, message: "All notifications marked as read." });
+  } catch (error) {
+    console.error("Mark all notifications read error:", error.message);
+    return res.status(500).json({ success: false, message: "Unable to update notifications." });
+  }
+});
+
+app.get("/api/payments/my", authenticateToken, async (req, res) => {
+  try {
+    const [payments] = await db.execute(
+      `SELECT
+         pt.id,
+         pt.transaction_reference,
+         pt.booking_id,
+         pt.transaction_type,
+         pt.amount,
+         pt.currency,
+         pt.status,
+         pt.payment_method,
+         pt.description,
+         pt.created_at,
+         b.booking_reference,
+         ps.crop_type
+       FROM payment_transactions pt
+       LEFT JOIN bookings b
+         ON pt.booking_id = b.id
+       LEFT JOIN procurement_slots ps
+         ON b.slot_id = ps.id
+       WHERE pt.farmer_id = ?
+       ORDER BY pt.created_at DESC
+       LIMIT 100`,
+      [req.farmerId]
+    );
+
+    return res.status(200).json({
+      success: true,
+      count: payments.length,
+      payments,
+    });
+  } catch (error) {
+    console.error("Farmer payment history error:", error.message);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to fetch payment history.",
+    });
+  }
+});
+
 // -------------------- START SERVER --------------------
 
 app.listen(PORT, () => {
-  console.log(`KisanSetu backend running at http://localhost:${PORT}`);
+  console.log(`KisanSetu API listening at http://localhost:${PORT}`);
 });

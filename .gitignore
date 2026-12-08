@@ -5,3 +5,11 @@ node_modules/
 dist/
 build/
 coverage/
+
+kisansetu_backup_before_payments.sql
+
+# Local database backups, certificates and temporary files
+*.pem
+/kisansetu_backup*.sql
+/backend/server.backup.js
+/backend/test-tidb.js
