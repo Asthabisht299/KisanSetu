@@ -72,7 +72,7 @@ export default function Navbar() {
         {menuOpen ? (isHindi ? "बंद करें ✕" : "Close ✕") : (isHindi ? "मेन्यू ☰" : "Menu ☰")}
       </button>
 
-      <nav id="primary-navigation" className={`nav-links ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation">
+      <nav id="primary-navigation" className={\`nav-links \${menuOpen ? "is-open" : ""}\`} aria-label="Main navigation">
         {isManager ? (
           <>
             {navLink("/manager-dashboard", "Dashboard", "डैशबोर्ड")}
@@ -102,10 +102,13 @@ export default function Navbar() {
         ) : (
           <>
             {navLink("/", "Home", "होम")}
+            {navLink("/#about", "About", "हमारे बारे में")}
             {navLink("/centres", "Procurement Centres", "खरीद केंद्र")}
+            {navLink("/#how-it-works", "How It Works", "कैसे काम करता है")}
+            {navLink("/#contact", "Contact", "संपर्क")}
             {navLink("/login", "Farmer Login", "किसान लॉगिन")}
             {navLink("/register", "Register", "रजिस्टर करें")}
-            {navLink("/staff-login", "Staff / Admin Login", "कर्मचारी / एडमिन लॉगिन")}
+            {navLink("/staff-login", "Staff Login", "कर्मचारी लॉगिन")}
           </>
         )}
         <label className="sr-only" htmlFor="language-select">Choose language</label>
