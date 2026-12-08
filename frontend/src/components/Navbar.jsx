@@ -85,11 +85,13 @@ export default function Navbar() {
             {navLink("/manager-dashboard#manager-slots", "Procurement Slots", "खरीद स्लॉट")}
             {navLink("/manager-dashboard#manager-bookings", "Farmer Bookings", "किसान बुकिंग")}
             {navLink("/manager-dashboard#manager-tools", "Reports & Staff", "रिपोर्ट और कर्मचारी")}
+            {navLink("/help-centre", "Help Centre", "सहायता केंद्र")}
             <button className="nav-logout" type="button" onClick={logout}>{isHindi ? "लॉगआउट" : "Logout"}</button>
           </>
         ) : isStaff ? (
           <>
             {navLink("/staff-dashboard", "Booking Desk", "बुकिंग डेस्क")}
+            {navLink("/help-centre", "Help Centre", "सहायता केंद्र")}
             <button className="nav-logout" type="button" onClick={logout}>{isHindi ? "लॉगआउट" : "Logout"}</button>
           </>
         ) : isFarmer ? (
@@ -101,6 +103,8 @@ export default function Navbar() {
             {navLink("/profile", "My Profile", "मेरी प्रोफ़ाइल")}
             {navLink("/notifications", "Notifications", "सूचनाएँ")}
             {navLink("/payments", "Payment History", "भुगतान इतिहास")}
+            {navLink("/farmer-pass", "Farmer Pass", "किसान पास")}
+            {navLink("/help-centre", "Help Centre", "सहायता केंद्र")}
             <button className="nav-logout" type="button" onClick={logout}>{isHindi ? "लॉगआउट" : "Logout"}</button>
           </>
         ) : (
@@ -113,6 +117,7 @@ export default function Navbar() {
             {navLink("/login", "Farmer Login", "किसान लॉगिन")}
             {navLink("/register", "Register", "रजिस्टर करें")}
             {navLink("/staff-login", "Staff Login", "कर्मचारी लॉगिन")}
+            {navLink("/help-centre", "Help Centre", "सहायता केंद्र")}
           </>
         )}
         <label className="sr-only" htmlFor="language-select">Choose language</label>
